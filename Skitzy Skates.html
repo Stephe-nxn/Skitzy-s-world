@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Skitzy Sk8z</title>
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* ===== RESET ===== */
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            scroll-behavior:smooth;
+        }
+
+        :root{
+            --bg:#080b16;
+            --card:#111827;
+            --primary:#00f7ff;
+            --secondary:#8b5cf6;
+            --text:#e2e8f0;
+            --glass:rgba(255,255,255,0.05);
+        }
+
+        body{
+            font-family:'Orbitron', sans-serif;
+            background:
+            radial-gradient(circle at top left, #0f172a 0%, #020617 50%, #000 100%);
+            color:var(--text);
+            overflow-x:hidden;
+            line-height:1.7;
+        }
+
+        /* ===== NAVBAR ===== */
+        nav{
+            position:sticky;
+            top:0;
+            width:100%;
+            display:flex;
+            justify-content:center;
+            gap:30px;
+            padding:20px;
+            backdrop-filter:blur(15px);
+            background:rgba(0,0,0,0.4);
+            border-bottom:1px solid rgba(255,255,255,0.1);
+            z-index:1000;
+        }
+
+        nav a{
+            color:var(--text);
+            text-decoration:none;
+            font-size:0.95rem;
+            letter-spacing:1px;
+            transition:0.3s ease;
+            position:relative;
+        }
+
+        nav a::after{
+            content:"";
+            position:absolute;
+            left:0;
+            bottom:-5px;
+            width:0%;
+            height:2px;
+            background:var(--primary);
+            transition:0.3s;
+        }
+
+        nav a:hover{
+            color:var(--primary);
+            text-shadow:0 0 10px var(--primary);
+        }
+
+        nav a:hover::after{
+            width:100%;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero{
+            min-height:100vh;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            padding:40px 20px;
+        }
+
+        .title{
+            font-size:4rem;
+            margin-bottom:20px;
+            color:white;
+            text-shadow:
+            0 0 10px var(--primary),
+            0 0 20px var(--primary),
+            0 0 40px var(--primary);
+            animation:glow 2s infinite alternate;
+        }
+
+        .description{
+            font-size:1.1rem;
+            max-width:700px;
+            color:#cbd5e1;
+            margin-bottom:30px;
+        }
+
+        /* ===== PROFILE IMAGE ===== */
+        .profile-image{
+            width:240px;
+            height:240px;
+            object-fit:cover;
+            border-radius:20px;
+            border:3px solid var(--primary);
+            box-shadow:
+            0 0 20px var(--primary),
+            0 0 50px rgba(0,247,255,0.4);
+            transition:0.4s ease;
+            margin-bottom:30px;
+        }
+
+        .profile-image:hover{
+            transform:scale(1.05) rotate(2deg);
+            box-shadow:
+            0 0 30px var(--primary),
+            0 0 60px var(--secondary);
+        }
+
+        /* ===== BUTTON ===== */
+        .btn{
+            background:linear-gradient(135deg,var(--primary),var(--secondary));
+            color:white;
+            border:none;
+            padding:14px 28px;
+            border-radius:12px;
+            cursor:pointer;
+            font-weight:700;
+            letter-spacing:1px;
+            transition:0.3s ease;
+            box-shadow:0 0 15px rgba(0,247,255,0.4);
+        }
+
+        .btn:hover{
+            transform:translateY(-4px);
+            box-shadow:
+            0 0 25px var(--primary),
+            0 0 40px var(--secondary);
+        }
+
+        /* ===== SECTIONS ===== */
+        section{
+            max-width:1000px;
+            margin:80px auto;
+            padding:50px 30px;
+            background:var(--glass);
+            border:1px solid rgba(255,255,255,0.08);
+            border-radius:25px;
+            backdrop-filter:blur(15px);
+            box-shadow:0 0 25px rgba(0,0,0,0.4);
+        }
+
+        h2{
+            font-size:2.3rem;
+            margin-bottom:25px;
+            color:var(--primary);
+            text-shadow:0 0 12px var(--primary);
+            text-align:center;
+        }
+
+        h2::after{
+            content:"";
+            display:block;
+            width:80px;
+            height:4px;
+            margin:12px auto;
+            background:linear-gradient(to right,var(--primary),var(--secondary));
+            border-radius:20px;
+        }
+
+        /* ===== ABOUT ===== */
+        .about p{
+            text-align:center;
+            color:#dbe4f0;
+        }
+
+        /* ===== SKILLS ===== */
+        .skills-container{
+            display:flex;
+            justify-content:center;
+            flex-wrap:wrap;
+            gap:18px;
+            margin-top:25px;
+        }
+
+        .skill-badge{
+            padding:14px 22px;
+            border-radius:50px;
+            background:rgba(255,255,255,0.08);
+            border:1px solid rgba(0,247,255,0.3);
+            color:var(--primary);
+            transition:0.3s ease;
+            backdrop-filter:blur(10px);
+        }
+
+        .skill-badge:hover{
+            transform:translateY(-5px) scale(1.05);
+            box-shadow:0 0 20px rgba(0,247,255,0.5);
+            background:rgba(0,247,255,0.1);
+        }
+
+        /* ===== CONTACT ===== */
+        .contact{
+            text-align:center;
+        }
+
+        .social-links{
+            margin-top:30px;
+            display:flex;
+            justify-content:center;
+            flex-wrap:wrap;
+            gap:20px;
+        }
+
+        .social-links a{
+            text-decoration:none;
+            color:var(--text);
+            padding:12px 18px;
+            border-radius:12px;
+            background:rgba(255,255,255,0.05);
+            transition:0.3s ease;
+            border:1px solid transparent;
+        }
+
+        .social-links a:hover{
+            color:var(--primary);
+            border-color:var(--primary);
+            box-shadow:0 0 15px rgba(0,247,255,0.5);
+            transform:translateY(-4px);
+        }
+
+        /* ===== FOOTER ===== */
+        footer{
+            margin-top:50px;
+            padding:25px;
+            background:#020617;
+            border-top:1px solid rgba(255,255,255,0.08);
+            color:#94a3b8;
+            text-align:center;
+        }
+
+        /* ===== ANIMATION ===== */
+        @keyframes glow{
+            from{
+                text-shadow:
+                0 0 10px var(--primary),
+                0 0 20px var(--primary);
+            }
+
+            to{
+                text-shadow:
+                0 0 20px var(--primary),
+                0 0 40px var(--secondary),
+                0 0 60px var(--secondary);
+            }
+        }
+
+        /* ===== MOBILE ===== */
+        @media(max-width:768px){
+
+            .title{
+                font-size:2.5rem;
+            }
+
+            .profile-image{
+                width:180px;
+                height:180px;
+            }
+
+            nav{
+                gap:15px;
+                flex-wrap:wrap;
+            }
+
+            section{
+                margin:40px 15px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <h1 class="title">Welcome to Skitzy's World!</h1>
+
+        <p class="description">
+            Explore the adventures of Skitzy, the mischievous skater who rides with smooth vibes and futuristic energy.
+        </p>
+
+        <!-- CHANGE IMAGE PATH -->
+        <img src="your-image.jpg" alt="Skitzy Profile" class="profile-image">
+
+        <button class="btn" onclick="copyFunction()">
+            Copy WhatsApp Contact
+        </button>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+
+        <h2>About Me</h2>
+
+        <p>
+            On God, gng, wtw! I’m locked in as a skater building my rizz on a smooth, vibe-heavy ride.
+            Even though I’m only a few months in, I’m already blending crazy skate tricks with chill surfing energy.
+        </p>
+
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+
+        <h2>Skills</h2>
+
+        <div class="skills-container">
+
+            <span class="skill-badge">OLLIES</span>
+            <span class="skill-badge">SHUVIT</span>
+            <span class="skill-badge">POP SHUV</span>
+            <span class="skill-badge">KICKFLIP (INCOMING)</span>
+            <span class="skill-badge">MANUAL</span>
+            <span class="skill-badge">SURFING</span>
+            <span class="skill-badge">LOWRIDE SKATING</span>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+
+        <h2>Get In Touch</h2>
+
+        <p>
+            Available for collaborations, skating content, freelance work, and futuristic chaos 🛹
+        </p>
+
+        <a href="mailto:stephenshittu0@gmail.com" class="btn">
+            Email Me
+        </a>
+
+        <div class="social-links">
+
+            <a href="https://www.tiktok.com/@skitzy.sk8z" target="_blank">TikTok</a>
+
+            <a href="https://wa.me/2347044221153" target="_blank">WhatsApp</a>
+
+            <a href="https://www.instagram.com/steffn_19" target="_blank">Instagram</a>
+
+            <a href="https://www.snapchat.com/add/m3.spatan" target="_blank">Snapchat</a>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Skitzy Sk8z. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        function copyFunction(){
+
+            navigator.clipboard.writeText("+2347044221153");
+
+            alert("WhatsApp number copied!");
+        }
+
+    </script>
+
+</body>
+</html>
